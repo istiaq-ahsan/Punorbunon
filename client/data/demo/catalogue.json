@@ -1,0 +1,53 @@
+{
+  "categories": [
+    { "name": "Bags", "slug": "bags", "icon": "bag" },
+    { "name": "Apparel", "slug": "apparel", "icon": "shirt" },
+    { "name": "Home Decor", "slug": "home-decor", "icon": "house" },
+    { "name": "Accessories", "slug": "accessories", "icon": "sparkles" },
+    { "name": "Gifts", "slug": "gifts", "icon": "gift" }
+  ],
+  "samples": [
+    {
+      "name": "Patchwork Tote Bag",
+      "slug": "patchwork-tote-bag",
+      "category": "bags",
+      "price": 850
+    },
+    {
+      "name": "Upcycled Kurti",
+      "slug": "upcycled-kurti",
+      "category": "apparel",
+      "price": 1200
+    },
+    {
+      "name": "Patchwork Cushion",
+      "slug": "patchwork-cushion",
+      "category": "home-decor",
+      "price": 750
+    },
+    {
+      "name": "Fabric Scrunchie",
+      "slug": "fabric-scrunchie",
+      "category": "accessories",
+      "price": 150
+    },
+    {
+      "name": "Drawstring Bucket Bag",
+      "slug": "drawstring-bucket-bag",
+      "category": "bags",
+      "price": 650
+    }
+  ],
+  "additionalProductNames": [
+    "Reversible Market Tote",
+    "Handwoven Patchwork Pouch",
+    "Everyday Fabric Shopper",
+    "Quilted Weekend Bag",
+    "Soft Cotton Kurti",
+    "Patchwork Cushion Cover",
+    "Table Runner",
+    "Fabric Key Fob",
+    "Reusable Gift Wrap",
+    "Handmade Fabric Bookmark"
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+coverage/
+.DS_Store
+
+/client/node_modules/
+/client/dist/
+/client/.env
+/client/playwright-report/
+/client/test-results/
+/server/node_modules/
+/server/dist/
+/server/.env

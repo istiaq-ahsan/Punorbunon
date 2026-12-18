@@ -1,0 +1,12 @@
+{
+  "name": "punorbunon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "lint": "npm --prefix client run lint",
+    "test": "npm --prefix client run test:all",
+    "dev:server": "node -e \"console.log('server not built yet')\""
+  }
+}

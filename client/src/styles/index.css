@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, 'Noto Sans Bengali', system-ui, sans-serif;
+  color: #1F2A24;
+  background: #FAF8F4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #FAF8F4;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html[lang='bn'] body {
+  line-height: 1.76;
+}
+
+:where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #1D6232;
+  outline-offset: 2px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: #FFFFFF;
+  background: #237A3C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

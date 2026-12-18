@@ -1,0 +1,232 @@
+{
+  "products": [
+    {
+      "slug": "patchwork-tote-bag",
+      "name": "Patchwork Tote Bag",
+      "category": "bags",
+      "url": "/demo/products/patchwork-tote-bag-1.jpg"
+    },
+    {
+      "slug": "upcycled-kurti",
+      "name": "Upcycled Kurti",
+      "category": "apparel",
+      "url": "/demo/products/upcycled-kurti-1.jpg"
+    },
+    {
+      "slug": "patchwork-cushion",
+      "name": "Patchwork Cushion",
+      "category": "home-decor",
+      "url": "/demo/products/patchwork-cushion-1.jpg"
+    },
+    {
+      "slug": "fabric-scrunchie",
+      "name": "Fabric Scrunchie",
+      "category": "accessories",
+      "url": "/demo/products/fabric-scrunchie-1.jpg"
+    },
+    {
+      "slug": "drawstring-bucket-bag",
+      "name": "Drawstring Bucket Bag",
+      "category": "bags",
+      "url": "/demo/products/drawstring-bucket-bag-1.jpg"
+    },
+    {
+      "slug": "reversible-market-tote",
+      "name": "Reversible Market Tote",
+      "category": "bags",
+      "url": "/demo/products/reversible-market-tote-1.jpg"
+    },
+    {
+      "slug": "handwoven-patchwork-pouch",
+      "name": "Handwoven Patchwork Pouch",
+      "category": "bags",
+      "url": "/demo/products/handwoven-patchwork-pouch-1.jpg"
+    },
+    {
+      "slug": "everyday-fabric-shopper",
+      "name": "Everyday Fabric Shopper",
+      "category": "bags",
+      "url": "/demo/products/everyday-fabric-shopper-1.jpg"
+    },
+    {
+      "slug": "quilted-weekend-bag",
+      "name": "Quilted Weekend Bag",
+      "category": "bags",
+      "url": "/demo/products/quilted-weekend-bag-1.jpg"
+    },
+    {
+      "slug": "soft-cotton-kurti",
+      "name": "Soft Cotton Kurti",
+      "category": "apparel",
+      "url": "/demo/products/soft-cotton-kurti-1.jpg"
+    },
+    {
+      "slug": "patchwork-cushion-cover",
+      "name": "Patchwork Cushion Cover",
+      "category": "home-decor",
+      "url": "/demo/products/patchwork-cushion-cover-1.jpg"
+    },
+    {
+      "slug": "table-runner",
+      "name": "Table Runner",
+      "category": "home-decor",
+      "url": "/demo/products/table-runner-1.jpg"
+    },
+    {
+      "slug": "fabric-key-fob",
+      "name": "Fabric Key Fob",
+      "category": "accessories",
+      "url": "/demo/products/fabric-key-fob-1.jpg"
+    },
+    {
+      "slug": "reusable-gift-wrap",
+      "name": "Reusable Gift Wrap",
+      "category": "gifts",
+      "url": "/demo/products/reusable-gift-wrap-1.jpg"
+    },
+    {
+      "slug": "handmade-fabric-bookmark",
+      "name": "Handmade Fabric Bookmark",
+      "category": "gifts",
+      "url": "/demo/products/handmade-fabric-bookmark-1.jpg"
+    }
+  ],
+  "makers": [
+    {
+      "id": "maker-01",
+      "name": "Ayesha Begum",
+      "url": "/demo/makers/maker-01.jpg"
+    },
+    {
+      "id": "maker-02",
+      "name": "Shirin Akter",
+      "url": "/demo/makers/maker-02.jpg"
+    },
+    {
+      "id": "maker-03",
+      "name": "Nasima Khatun",
+      "url": "/demo/makers/maker-03.jpg"
+    },
+    {
+      "id": "maker-04",
+      "name": "Rokeya Parvin",
+      "url": "/demo/makers/maker-04.jpg"
+    },
+    {
+      "id": "maker-05",
+      "name": "Salma Yasmin",
+      "url": "/demo/makers/maker-01.jpg"
+    },
+    {
+      "id": "maker-06",
+      "name": "Fatema Sultana",
+      "url": "/demo/makers/maker-06.jpg"
+    },
+    {
+      "id": "maker-07",
+      "name": "Jannatul Ferdous",
+      "url": "/demo/makers/maker-07.jpg"
+    },
+    {
+      "id": "maker-08",
+      "name": "Momena Akter",
+      "url": "/demo/makers/maker-08.jpg"
+    },
+    {
+      "id": "maker-09",
+      "name": "Parul Begum",
+      "url": "/demo/makers/maker-09.jpg"
+    },
+    {
+      "id": "maker-10",
+      "name": "Laila Khatun",
+      "url": "/demo/makers/maker-10.jpg"
+    },
+    {
+      "id": "maker-11",
+      "name": "Sadia Rahman",
+      "url": "/demo/makers/maker-11.jpg"
+    },
+    {
+      "id": "maker-12",
+      "name": "Kohinoor Begum",
+      "url": "/demo/makers/maker-12.jpg"
+    }
+  ],
+  "pieces": [
+    {
+      "pieceIndex": 1,
+      "url": "/demo/pieces/piece-01-1.jpg"
+    },
+    {
+      "pieceIndex": 2,
+      "url": "/demo/pieces/piece-02-1.jpg"
+    },
+    {
+      "pieceIndex": 3,
+      "url": "/demo/pieces/piece-03-1.jpg"
+    },
+    {
+      "pieceIndex": 4,
+      "url": "/demo/pieces/piece-04-1.jpg"
+    },
+    {
+      "pieceIndex": 5,
+      "url": "/demo/pieces/piece-05-1.jpg"
+    },
+    {
+      "pieceIndex": 6,
+      "url": "/demo/pieces/piece-06-1.jpg"
+    },
+    {
+      "pieceIndex": 7,
+      "url": "/demo/pieces/piece-07-1.jpg"
+    },
+    {
+      "pieceIndex": 8,
+      "url": "/demo/pieces/piece-08-1.jpg"
+    },
+    {
+      "pieceIndex": 9,
+      "url": "/demo/pieces/piece-09-1.jpg"
+    },
+    {
+      "pieceIndex": 10,
+      "url": "/demo/pieces/piece-10-1.jpg"
+    },
+    {
+      "pieceIndex": 11,
+      "url": "/demo/pieces/piece-11-1.jpg"
+    },
+    {
+      "pieceIndex": 12,
+      "url": "/demo/pieces/piece-12-1.jpg"
+    },
+    {
+      "pieceIndex": 13,
+      "url": "/demo/pieces/piece-13-1.jpg"
+    },
+    {
+      "pieceIndex": 14,
+      "url": "/demo/pieces/piece-14-1.jpg"
+    },
+    {
+      "pieceIndex": 15,
+      "url": "/demo/pieces/piece-15-1.jpg"
+    }
+  ],
+  "donations": [
+    "/demo/donations/donation-01-pickup.jpg",
+    "/demo/donations/donation-02-pickup.jpg",
+    "/demo/donations/donation-03-pickup.jpg",
+    "/demo/donations/donation-04-pickup.jpg",
+    "/demo/donations/donation-05-pickup.jpg"
+  ],
+  "orders": [
+    "/demo/orders/order-01-delivery.jpg",
+    "/demo/orders/order-02-delivery.jpg",
+    "/demo/orders/order-03-delivery.jpg",
+    "/demo/orders/order-04-delivery.jpg",
+    "/demo/orders/order-05-delivery.jpg"
+  ]
+}

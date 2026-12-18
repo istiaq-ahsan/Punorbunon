@@ -1,0 +1,10 @@
+[
+  { "id": "collect", "icon": "♻" },
+  { "id": "sort", "icon": "🧵" },
+  { "id": "train", "icon": "✂" },
+  { "id": "make", "icon": "🪡" },
+  { "id": "quality", "icon": "✓" },
+  { "id": "pay", "icon": "৳" },
+  { "id": "sell", "icon": "↗" },
+  { "id": "feedback", "icon": "♡" }
+]

@@ -1,0 +1,18 @@
+{
+  "randomSeed": 20261218,
+  "counts": {
+    "admins": 1,
+    "trainers": 2,
+    "deliveryAgents": 3,
+    "makers": 12,
+    "customers": 30,
+    "donations": 25,
+    "materialLines": 30,
+    "bundles": 15,
+    "pieces": 60,
+    "products": 40,
+    "orders": 40,
+    "reviews": 15,
+    "trainingSessions": 2
+  }
+}

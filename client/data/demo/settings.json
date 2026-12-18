@@ -1,0 +1,21 @@
+{
+  "split": {
+    "makerSharePct": 50,
+    "packagingFees": 60,
+    "marketing": 90,
+    "priceFloorWarning": true
+  },
+  "areas": ["Agrabad", "Halishahar", "GEC Circle", "Pahartali"],
+  "pickupDays": ["Sat", "Mon", "Wed"],
+  "deliveryFee": 80,
+  "paymentMode": "mock",
+  "payoutCadence": "weekly",
+  "gate": {
+    "piecesTarget": 150,
+    "monthNumber": 12
+  },
+  "targets": {
+    "paidPreorders": 30,
+    "makersPassed": 10
+  }
+}
