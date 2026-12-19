@@ -45,9 +45,26 @@ import { appRoutes } from './routes.js';
 
 const AdminDashboardPage = lazy(() => import('../pages/admin/AdminDashboardPage.jsx'));
 const AdminPayoutsPage = lazy(() => import('../pages/admin/AdminPayoutsPage.jsx'));
+const AdminMessagesPage = lazy(() => import('../pages/admin/AdminMessagesPage.jsx'));
+const HowItWorksPage = lazy(() => import('../pages/public/HowItWorksPage.jsx'));
+const ImpactPage = lazy(() => import('../pages/public/ImpactPage.jsx'));
+const AboutPage = lazy(() => import('../pages/public/AboutPage.jsx'));
+const ContactPage = lazy(() => import('../pages/public/ContactPage.jsx'));
+
+function renderLazyPage(Page) {
+  return (
+    <Suspense fallback={<LoadingSkeleton className="min-h-72" />}>
+      <Page />
+    </Suspense>
+  );
+}
 
 function getPage(path, titleKey) {
   if (path === '/') return <HomePage />;
+  if (path === '/how-it-works') return renderLazyPage(HowItWorksPage);
+  if (path === '/impact') return renderLazyPage(ImpactPage);
+  if (path === '/about') return renderLazyPage(AboutPage);
+  if (path === '/contact') return renderLazyPage(ContactPage);
   if (path === '/shop') return <ShopPage />;
   if (path === '/shop/:slug') return <ProductDetailPage />;
   if (path === '/makers') return <MakersPage />;
@@ -97,6 +114,7 @@ function getPage(path, titleKey) {
   if (path === '/register') return <RegisterPage />;
   if (path === '/demo-guide') return <DemoGuidePage />;
   if (path === '/admin/settings') return <AdminSettingsPage />;
+  if (path === '/admin/messages') return renderLazyPage(AdminMessagesPage);
   return <RoutePage titleKey={titleKey} />;
 }
 

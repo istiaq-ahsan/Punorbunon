@@ -1,7 +1,7 @@
 # Punorbunon Database Schema
 
 Two forms of the same schema:
-1. **Demo (now):** collections stored in `localStorage` under one key (`punorbunon_db_v1`), same field names as the tables below.
+1. **Demo (now):** collections stored in `localStorage` under one key (`punorbunon_db_v3`), same field names as the tables below.
 2. **Live (later):** PostgreSQL 16 through Prisma, section 5.
 
 Rules for both:
@@ -154,6 +154,9 @@ erDiagram
 ### reviews
 `orderItemId`, `rating` (1 to 5), `text`. Buyer only.
 
+### contact_messages
+`name`, `contact` (phone or email), `subject`, `message`, `isRead`. Contact form messages are stored only in the demo database; they are not sent externally.
+
 ### notifications
 `userId`, `channel` (console, in_app, sms, email), `template`, `payload`, `status` (queued, sent). Written even in demo.
 
@@ -193,15 +196,17 @@ erDiagram
 ```js
 // providers/mock/db.js (shape)
 {
-  version: 1,
+  version: 3,
   users: [], addresses: [], makerProfiles: [], cohorts: [], cohortMembers: [],
   trainingSessions: [], attendance: [], donations: [], materialLines: [],
   bundles: [], designBriefs: [], pieces: [], categories: [], products: [],
   productImages: [], orders: [], orderItems: [], tasks: [], earnings: [],
-  payouts: [], reviews: [], notifications: [], settings: {}, auditLogs: []
+  payouts: [], reviews: [], notifications: [], settings: {}, auditLogs: [],
+  contactMessages: []
 }
 ```
-- `seed()` builds it from `data/demo/*.json` with a fixed random seed and dates relative to today.
+- Current localStorage key: `punorbunon_db_v3`. Older v1 and v2 stores are removed when the current database is accessed.
+- `seed()` builds it from `data/demo/*.json` with a fixed random seed and dates relative to today. `contactMessages` starts empty.
 - `resetDemo()` wipes and re-seeds.
 - A `version` field lets future seeds migrate or clear old data.
 

@@ -1,6 +1,6 @@
-export const DB_KEY = 'punorbunon_db_v2';
-export const DB_VERSION = 2;
-const LEGACY_DB_KEY = 'punorbunon_db_v1';
+export const DB_KEY = 'punorbunon_db_v3';
+export const DB_VERSION = 3;
+const LEGACY_DB_KEYS = ['punorbunon_db_v1', 'punorbunon_db_v2'];
 
 const collectionNames = [
   'users',
@@ -26,6 +26,7 @@ const collectionNames = [
   'reviews',
   'notifications',
   'auditLogs',
+  'contactMessages',
 ];
 
 /**
@@ -59,6 +60,7 @@ export function createEmptyDb() {
     notifications: [],
     settings: {},
     auditLogs: [],
+    contactMessages: [],
   };
 }
 
@@ -70,12 +72,13 @@ function requireStorage(storage) {
   return storage;
 }
 
-function removeLegacyDb(storage) {
-  if (storage.getItem(LEGACY_DB_KEY) === null) return;
+function removeLegacyDbs(storage) {
+  const legacyKeys = LEGACY_DB_KEYS.filter((key) => storage.getItem(key) !== null);
+  if (!legacyKeys.length) return;
   if (typeof storage.removeItem !== 'function') {
-    throw new Error('Storage provider must support removeItem to clear an outdated demo database.');
+    throw new Error('Storage provider must support removeItem to clear outdated demo databases.');
   }
-  storage.removeItem(LEGACY_DB_KEY);
+  legacyKeys.forEach((key) => storage.removeItem(key));
 }
 
 /**
@@ -85,7 +88,7 @@ function removeLegacyDb(storage) {
  */
 export function readDb(storage = globalThis.localStorage) {
   const store = requireStorage(storage);
-  removeLegacyDb(store);
+  removeLegacyDbs(store);
   const serialized = store.getItem(DB_KEY);
   if (serialized === null) {
     return null;
@@ -127,7 +130,7 @@ export function writeDb(db, storage = globalThis.localStorage) {
   }
 
   const store = requireStorage(storage);
-  removeLegacyDb(store);
+  removeLegacyDbs(store);
   store.setItem(DB_KEY, JSON.stringify(db));
   return db;
 }
@@ -142,5 +145,5 @@ export function clearDb(storage = globalThis.localStorage) {
     throw new Error('Storage provider must support removeItem.');
   }
   store.removeItem(DB_KEY);
-  store.removeItem(LEGACY_DB_KEY);
+  LEGACY_DB_KEYS.forEach((key) => store.removeItem(key));
 }

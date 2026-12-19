@@ -33,11 +33,12 @@ function renderAppAt(path) {
 
 describe('app routes', () => {
   it('defines every planned route and the UI preview route', () => {
-    expect(appRoutes).toHaveLength(56);
+    expect(appRoutes).toHaveLength(57);
     expect(appRoutes.map(({ path }) => path)).toContain('/demo-guide');
     expect(appRoutes.map(({ path }) => path)).toContain('/admin/audit');
     expect(appRoutes.map(({ path }) => path)).toContain('/seller/pieces/:id');
     expect(appRoutes.map(({ path }) => path)).toContain('/donations/:id');
+    expect(appRoutes.map(({ path }) => path)).toContain('/admin/messages');
 
     renderAppAt('/ui-preview');
 

@@ -52,6 +52,7 @@ export const appRoutes = [
   { path: '/admin/orders', titleKey: 'route.adminOrders' },
   { path: '/admin/orders/:id', titleKey: 'route.adminOrderDetail' },
   { path: '/admin/payouts', titleKey: 'route.payouts' },
+  { path: '/admin/messages', titleKey: 'route.messages' },
   { path: '/admin/settings', titleKey: 'route.settings' },
   { path: '/admin/reports', titleKey: 'route.reports' },
   { path: '/admin/audit', titleKey: 'route.audit' },

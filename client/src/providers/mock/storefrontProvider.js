@@ -1,4 +1,5 @@
 import homeSteps from '../../../data/demo/home-steps.json';
+import publicInfo from '../../../data/demo/public-info.json';
 import {
   MAKER_PROFILE_STATUS,
   PIECE_STATUS,
@@ -144,6 +145,14 @@ export async function getHomeSteps() {
 }
 
 /**
+ * Load translated public information page content identifiers.
+ * @returns {Promise<object>} Public page step, role, SDG, team, and contact metadata.
+ */
+export async function getPublicInfo() {
+  return publicInfo;
+}
+
+/**
  * Load active public makers and their approved or listed pieces.
  * @returns {Promise<object[]>} Public maker profiles without private contact data.
  */
@@ -180,8 +189,13 @@ export async function getImpactData() {
   return {
     pieces: db.pieces.map(({ status, kgUsed }) => ({ status, kgUsed })),
     makerProfiles: db.makerProfiles.map(({ status }) => ({ status })),
-    deliveredOrders: db.orders.map(({ id, status }) => ({ id, status })),
+    deliveredOrders: db.orders.map(({ id, status, createdAt }) => ({ id, status, createdAt })),
     orderItems: db.orderItems.map(({ orderId, qty }) => ({ orderId, qty })),
+    materialLines: db.materialLines.map(({ kg }) => ({ kg })),
+    earnings: db.earnings.map(({ amount }) => ({ amount })),
+    deliveryAuditLogs: db.auditLogs
+      .filter((entry) => entry.objectType === 'order' && entry.action === 'order.deliver')
+      .map(({ objectId, createdAt }) => ({ objectId, createdAt })),
   };
 }
 

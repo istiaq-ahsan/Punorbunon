@@ -3,6 +3,7 @@ import * as mockOrderProvider from './mock/orderProvider.js';
 import * as mockPaymentProvider from './mock/paymentProvider.js';
 import * as mockStorefrontProvider from './mock/storefrontProvider.js';
 import * as mockWorkflowProvider from './mock/workflowProvider.js';
+import * as mockContactProvider from './mock/contactProvider.js';
 
 function getProvider(mockProvider, providerName) {
   const dataMode = import.meta.env.VITE_DATA_MODE || 'demo';
@@ -53,4 +54,12 @@ export function getPaymentProvider() {
  */
 export function getWorkflowProvider() {
   return getProvider(mockWorkflowProvider, 'donation workflow');
+}
+
+/**
+ * Select the contact-message provider for the configured runtime mode.
+ * @returns {object} Contact-message provider for the configured data mode.
+ */
+export function getContactProvider() {
+  return getProvider(mockContactProvider, 'contact message');
 }

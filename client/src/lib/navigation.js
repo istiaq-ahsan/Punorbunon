@@ -6,9 +6,9 @@ export const publicNavigation = [
 ];
 
 export const footerNavigation = [
-  { href: '/demo-guide', labelKey: 'footer.getStarted' },
-  { href: '/about', labelKey: 'footer.about' },
   { href: '/how-it-works', labelKey: 'footer.howItWorks' },
+  { href: '/impact', labelKey: 'footer.impact' },
+  { href: '/about', labelKey: 'footer.about' },
   { href: '/contact', labelKey: 'footer.contact' },
 ];
 
@@ -48,6 +48,7 @@ export const adminNavigation = [
   { href: '/admin/products', labelKey: 'route.products' },
   { href: '/admin/orders', labelKey: 'route.adminOrders' },
   { href: '/admin/payouts', labelKey: 'route.payouts' },
+  { href: '/admin/messages', labelKey: 'route.messages' },
   { href: '/admin/settings', labelKey: 'route.settings' },
   { href: '/admin/reports', labelKey: 'route.reports' },
   { href: '/admin/audit', labelKey: 'route.audit' },

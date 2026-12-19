@@ -1,0 +1,43 @@
+{
+  "howItWorksSteps": [
+    { "id": "collect", "icon": "♻", "roleKey": "howItWorks.stepRole.collect" },
+    { "id": "sort", "icon": "🧵", "roleKey": "howItWorks.stepRole.sort" },
+    { "id": "train", "icon": "✂", "roleKey": "howItWorks.stepRole.train" },
+    { "id": "make", "icon": "🪡", "roleKey": "howItWorks.stepRole.make" },
+    { "id": "quality", "icon": "✓", "roleKey": "howItWorks.stepRole.quality" },
+    { "id": "pay", "icon": "৳", "roleKey": "howItWorks.stepRole.pay" },
+    { "id": "sell", "icon": "↗", "roleKey": "howItWorks.stepRole.sell" },
+    { "id": "feedback", "icon": "♡", "roleKey": "howItWorks.stepRole.feedback" }
+  ],
+  "roles": [
+    { "id": "customer", "icon": "♡" },
+    { "id": "seller", "icon": "🪡" },
+    { "id": "trainer", "icon": "✂" },
+    { "id": "delivery", "icon": "↗" },
+    { "id": "admin", "icon": "⌘" }
+  ],
+  "sdgs": [
+    { "id": "12", "levelKey": "impact.direct" },
+    { "id": "8", "levelKey": "impact.directModest" },
+    { "id": "4", "levelKey": "impact.direct" },
+    { "id": "5", "levelKey": "impact.indirectSmall" }
+  ],
+  "team": [
+    {
+      "id": "istiaq",
+      "name": "Istiaq Ahsan Romi",
+      "photoPath": "demo/cover/istiaq.jpeg",
+      "roleKey": "about.teamRole.istiaq"
+    },
+    {
+      "id": "sumaiya",
+      "name": "Sumaiya Sultana Oishee",
+      "photoPath": "demo/cover/oishee.jpeg",
+      "roleKey": "about.teamRole.oishee"
+    }
+  ],
+  "contactDetails": [
+    { "id": "email", "labelKey": "contact.emailLabel" },
+    { "id": "phone", "labelKey": "contact.phoneLabel" }
+  ]
+}

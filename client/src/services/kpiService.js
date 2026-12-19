@@ -10,6 +10,8 @@ import {
   ROLES,
 } from '../lib/constants.js';
 import { format, isValid, startOfMonth, subMonths } from 'date-fns';
+import { bn, enUS } from 'date-fns/locale';
+import { getActiveLanguage } from '../lib/i18n.js';
 import { getStorefrontProvider } from '../providers/storefrontProvider.js';
 import * as authService from './authService.js';
 
@@ -24,6 +26,10 @@ const trainedMakerStatuses = [
   MAKER_PROFILE_STATUS.INACTIVE,
 ];
 const KPI_MONTH_COUNT = 12;
+
+function getMonthLocale() {
+  return getActiveLanguage() === 'bn' ? bn : enUS;
+}
 
 function getMonthKey(value) {
   const date = new Date(value);
@@ -61,6 +67,69 @@ export async function getImpactCounters() {
     piecesSold: orderItems
       .filter((item) => deliveredOrderIds.has(item.orderId))
       .reduce((total, item) => total + item.qty, 0),
+  };
+}
+
+/**
+ * Calculate public impact totals and monthly delivered-piece counts.
+ * @returns {Promise<object>} Aggregated public impact metrics and monthly sales series.
+ */
+export async function getPublicImpactReport() {
+  const provider = getStorefrontProvider();
+  const {
+    pieces,
+    makerProfiles,
+    deliveredOrders,
+    orderItems,
+    materialLines,
+    earnings,
+    deliveryAuditLogs,
+  } = await provider.getImpactData();
+  const deliveredOrderIds = new Set(
+    deliveredOrders
+      .filter((order) => order.status === ORDER_STATUS.DELIVERED)
+      .map((order) => order.id),
+  );
+  const deliveredAtByOrderId = new Map(
+    deliveryAuditLogs.map((entry) => [entry.objectId, entry.createdAt]),
+  );
+  const orderById = new Map(deliveredOrders.map((order) => [order.id, order]));
+  const now = new Date();
+  const monthRows = Array.from({ length: KPI_MONTH_COUNT }, (_, index) => {
+    const date = startOfMonth(subMonths(now, KPI_MONTH_COUNT - index - 1));
+    return {
+      key: format(date, 'yyyy-MM'),
+      month: format(date, 'MMM yy', { locale: getMonthLocale() }),
+      piecesSold: 0,
+    };
+  });
+  const monthByKey = new Map(monthRows.map((row) => [row.key, row]));
+
+  orderItems.forEach((item) => {
+    if (!deliveredOrderIds.has(item.orderId)) return;
+    const order = orderById.get(item.orderId);
+    const month = monthByKey.get(getMonthKey(
+      deliveredAtByOrderId.get(item.orderId) ?? order.createdAt,
+    ));
+    if (month) month.piecesSold += item.qty;
+  });
+
+  return {
+    kgReceived: materialLines.reduce((total, line) => total + line.kg, 0),
+    kgReused: pieces
+      .filter((piece) => reusedPieceStatuses.includes(piece.status))
+      .reduce((total, piece) => total + piece.kgUsed, 0),
+    makersTrained: makerProfiles.filter((profile) => (
+      trainedMakerStatuses.includes(profile.status)
+    )).length,
+    makersActive: makerProfiles.filter(
+      (profile) => profile.status === MAKER_PROFILE_STATUS.ACTIVE,
+    ).length,
+    piecesSold: orderItems
+      .filter((item) => deliveredOrderIds.has(item.orderId))
+      .reduce((total, item) => total + item.qty, 0),
+    totalMakerEarnings: earnings.reduce((total, earning) => total + earning.amount, 0),
+    salesByMonth: monthRows.map(({ month, piecesSold }) => ({ month, piecesSold })),
   };
 }
 
@@ -110,7 +179,7 @@ export async function getAdminDashboardMetrics() {
     const date = startOfMonth(subMonths(now, KPI_MONTH_COUNT - index - 1));
     return {
       key: format(date, 'yyyy-MM'),
-      month: format(date, 'MMM yy'),
+      month: format(date, 'MMM yy', { locale: getMonthLocale() }),
       piecesSold: 0,
     };
   });

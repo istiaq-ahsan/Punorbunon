@@ -34,20 +34,26 @@ describe('demo seed', () => {
     expect(second).toEqual(first);
     expect(localStorage.getItem(DB_KEY)).toBe(firstSerialized);
     expect(readDb()).toEqual(second);
-    expect(second.version).toBe(2);
+    expect(second.version).toBe(3);
   });
 
-  it('discards the old v1 store before demo providers reseed it', () => {
+  it('discards older stores before demo providers reseed them', () => {
     localStorage.setItem('punorbunon_db_v1', JSON.stringify({
       version: 1,
+      products: [{ image: 'stale' }],
+    }));
+    localStorage.setItem('punorbunon_db_v2', JSON.stringify({
+      version: 2,
       products: [{ image: 'stale' }],
     }));
 
     expect(readDb()).toBeNull();
     expect(localStorage.getItem('punorbunon_db_v1')).toBeNull();
+    expect(localStorage.getItem('punorbunon_db_v2')).toBeNull();
 
     const db = resetDemo({ now: fixedNow });
-    expect(db.version).toBe(2);
+    expect(db.version).toBe(3);
+    expect(db.contactMessages).toEqual([]);
     expect(localStorage.getItem(DB_KEY)).not.toBeNull();
   });
 
