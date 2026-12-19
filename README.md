@@ -72,10 +72,10 @@ Keep the existing hooks and screens independent of storage and transport. Follow
 
 ## Deploy to Vercel
 
-The root [vercel.json](./vercel.json) configures Vercel to install the client dependencies, run the root build script, publish `client/dist`, and rewrite app routes to `index.html` for React Router.
+The [client/vercel.json](./client/vercel.json) configures a Vercel project rooted at `client/` to install dependencies, build the Vite app, publish `dist`, and rewrite app routes to `index.html` for React Router.
 
-1. Import this repository into Vercel and keep the project root set to the repository root.
-2. Leave the build and output settings at their `vercel.json` values.
+1. Import this repository into Vercel and set **Root Directory** to `client`.
+2. Leave the install, build, and output settings at their `vercel.json` values (`npm ci`, `npm run build`, and `dist`).
 3. Keep `VITE_DATA_MODE` unset or set it to `demo`; `VITE_API_URL` is not used by the demo.
 4. Deploy and smoke-test `/`, `/shop`, `/login`, and a nested route such as `/demo-guide`.
 
